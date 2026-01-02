@@ -1,0 +1,198 @@
+:root{
+    --bg-overlay: rgba(6,30,12,0.55);
+    --accent: #0f9d58;
+    --accent-2: #2bb673;
+    --muted: #9aa3a7;
+    --card: rgba(255,255,255,0.95);
+    --glass: rgba(255,255,255,0.06);
+}
+
+.main-only main > section:not(#hero){
+        display:none!important;
+}
+
+.hero-ctas {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+    justify-content: flex-start; 
+}
+.cta-btn{font-weight:800;padding:16px 22px;border-radius:14px;border:none;cursor:pointer;font-size:15px;box-shadow:0 12px 40px rgba(4,12,6,0.45);transition:transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms}
+.cta-ghost{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));color:#eaf7ea;border:1px solid rgba(255,255,255,0.06)}
+.cta-glow{background:linear-gradient(90deg,#13c58b,#0fa06b);color:#07210f;box-shadow:0 12px 40px rgba(11,136,76,0.18), 0 0 32px rgba(15,160,107,0.18)}
+.cta-btn:hover{transform:translateY(-6px) scale(1.02)}
+
+@keyframes pulseGlow{
+    0%{box-shadow:0 12px 40px rgba(11,136,76,0.18), 0 0 0 0 rgba(15,160,107,0.08)}
+    70%{box-shadow:0 18px 60px rgba(11,136,76,0.22), 0 0 40px 14px rgba(15,160,107,0.06)}
+    100%{box-shadow:0 12px 40px rgba(11,136,76,0.18), 0 0 0 0 rgba(15,160,107,0.00)}
+}
+.cta-glow{animation: pulseGlow 3.6s ease-in-out infinite}
+
+.theme-dark{background: radial-gradient(1200px 600px at 10% 20%, rgba(16,94,48,0.22), transparent 8%), linear-gradient(180deg, rgba(4,9,6,0.6), rgba(6,12,8,0.9)), url('/static/nature-product-backdrop-farm-sunlight_53876-143219.avif') no-repeat center/cover fixed;}
+
+.hero-copy h1{font-size:48px;line-height:1.02}
+
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav.center-nav{display:flex;gap:18px;margin:0 auto}
+.nav.right-nav{display:flex;gap:12px}
+.nav a{color:rgba(230,243,234,0.9);text-decoration:none;padding:8px 10px;border-radius:6px}
+.nav a:hover{background:rgba(255,255,255,0.03)}
+
+.nav-panel{position:fixed;top:64px;left:0;right:0;z-index:80;display:none;min-height:calc(100vh - 64px);padding:18px 0;border-bottom:0}
+.nav-panel.open{display:block;animation:slideDown 260ms ease}
+.nav-panel-inner{position:relative;display:flex;justify-content:center}
+.nav-panel-close{display:none}
+.nav-panel-content{padding-top:6px;max-width:1100px;width:100%;}
+
+.nav-panel{
+    background: rgba(6,12,8,0.12);
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    color: #eaf7ea;
+}
+
+@keyframes slideDown{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+
+.netflix-hero{min-height:64vh;display:flex;align-items:center;position:relative;padding:72px 0}
+.netflix-hero .hero-bg{position:absolute;inset:0;background:rgba(255,255,255,0.02);backdrop-filter:blur(6px) saturate(120%);-webkit-backdrop-filter:blur(6px) saturate(120%);z-index:0}
+.netflix-hero .hero-inner{position:relative;z-index:2}
+.hero-center{text-align:left;max-width:900px;margin:0}
+
+.btn-netflix{font-weight:700;padding:14px 26px;border-radius:6px;border:none;cursor:pointer;margin:0 8px}
+.btn-netflix.primary{background:#e50914;color:#fff;box-shadow:0 10px 40px rgba(233,9,20,0.14)}
+.btn-netflix.secondary{background:rgba(255,255,255,0.08);color:#fff}
+.btn-netflix:hover{transform:translateY(-4px);transition:all 160ms ease}
+
+@media (max-width:900px){
+    .nav.center-nav{display:none}
+    .hero-center h1{font-size:36px}
+    .netflix-hero{padding:40px 0}
+}
+
+
+*{box-sizing:border-box}
+body{
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    margin:0;
+    color:#e6f3ea;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.theme-dark{
+    background: linear-gradient(180deg, rgba(4,9,6,0.6), rgba(6,12,8,0.9)), url('/static/nature-product-backdrop-farm-sunlight_53876-143219.avif') no-repeat center/cover fixed;
+    color: #e6f3ea;
+}
+
+#hero{
+    background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.45));
+    padding:60px 0 40px 0;
+}
+
+.container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:28px 36px;
+}
+
+.site-header{
+    position:sticky;top:0;z-index:60;padding:12px 0;background:rgba(0,0,0,0.32);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;color:var(--accent);text-decoration:none;font-size:22px}
+.nav a{color:rgba(230,243,234,0.9);margin:0 14px;text-decoration:none}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+.btn.small{padding:8px 12px}
+.btn.primary{background:var(--accent);color:#07210f}
+.btn{background:transparent;color:#e6f3ea;border:1px solid rgba(255,255,255,0.06)}
+
+.hero{padding:72px 0 40px;color:inherit}
+.hero-inner {
+    display: flex;
+    gap: 36px;
+    align-items: center; 
+    justify-content: flex-start;
+}
+.hero-copy{flex:1}
+.hero-copy h1{font-size:63px;margin:0 0 12px;color:#fff}
+.hero-copy .lead{color:rgba(237, 244, 239, 0.85);margin-bottom:18px}
+.hero-form{width:480px}
+
+.section-card{border:1px solid rgba(255,255,255,0.06);padding:22px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));}
+
+.form-card h2, .section-card h2{font-size:20px;margin:0 0 8px}
+
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#07210f;border:none;box-shadow:0 8px 30px rgba(17,122,74,0.16)}
+.btn{border-radius:10px;padding:10px 14px}
+.btn.small{padding:8px 12px;margin-right:8px}
+.btn:hover{transform:translateY(-3px);transition:all 180ms ease}
+
+.result-card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:12px;padding:18px}
+
+#map{border-radius:8px}
+
+.nav a{position:relative}
+.nav a:hover{color:var(--accent-2)}
+
+.reveal{opacity:0;transform:translateY(14px) scale(.995);transition:all 520ms cubic-bezier(.2,.9,.2,1)}
+.reveal.is-visible{opacity:1;transform:none}
+
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 80px rgba(0,0,0,0.6);transition:transform 240ms ease}
+
+.card{background:rgba(255,255,255,0.04);border-radius:12px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,0.6);backdrop-filter: blur(6px);}
+.form-card h2{margin-top:0;color:#eaf7ea}
+.form-card .row{display:flex;gap:12px;margin-bottom:12px}
+.form-card input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.16);color:#eaf7ea}
+.form-card input::placeholder{color:rgba(230,243,234,0.6)}
+.form-card input:focus{outline:none;box-shadow:0 0 0 4px rgba(15,157,88,0.12);border-color:var(--accent)}
+.form-card .btn{width:100%;text-align:center;margin-top:8px}
+
+.result-card{margin-top:16px}
+.result{font-size:20px;font-weight:700;color:var(--accent)}
+.muted{color:rgba(230,243,234,0.7)}
+
+.features{padding:40px 0;color:inherit}
+.features-grid{display:flex;gap:20px}
+.feature{flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:18px;border-radius:10px;text-align:center}
+.feature .icon{font-size:28px;margin-bottom:8px}
+
+.pricing{padding:40px 0}
+.pricing-grid{display:flex;gap:20px}
+.plan{flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:20px;border-radius:10px;text-align:center}
+.plan.recommended{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.price{font-size:22px;font-weight:700;color:var(--accent)}
+
+.site-footer{padding:18px 0;color:#cfe7d6;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.04));border-top:1px solid rgba(255,255,255,0.03)}
+.site-footer .container{display:flex;justify-content:space-between;align-items:center}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.reveal{opacity:0;transform:translateY(18px);transition:all 600ms cubic-bezier(.2,.9,.2,1)}
+.reveal.is-visible{opacity:1;transform:none}
+
+@media (max-width:900px){
+    .hero-inner{flex-direction:column}
+    .hero-form{width:100%}
+    .features-grid, .pricing-grid{flex-direction:column}
+    .form-card .row{flex-direction:column}
+    .crop-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+}
+
+.crop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+.crop-card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:16px;border-radius:12px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+.crop-card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;display:block}
+.crop-card h4{margin:0 0 6px;color:#fff}
+.crop-card .meta{color:rgba(230,243,234,0.65);font-size:13px;margin-bottom:8px}
+.crop-card p{margin:0;color:rgba(230,243,234,0.9)}
+
+.crop-card:hover{transform:translateY(-8px) scale(1.02);transition:transform 220ms ease;box-shadow:0 30px 80px rgba(0,0,0,0.8)}
+
+
+.crop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+.crop-card{background:var(--card);padding:16px;border-radius:12px;text-align:left;box-shadow:0 8px 30px rgba(6,18,12,0.08)}
+.crop-card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+.crop-card h4{margin:0 0 6px}
+.crop-card .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.crop-card p{margin:0;color:#26402f}
+

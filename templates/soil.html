@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soil Predict — CropSense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body class="theme-dark">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">CropSense</a>
+            <nav class="nav center-nav">
+                <a href="/#features">Features</a>
+                <a href="/#crops">Crops</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+            <nav class="nav right-nav">
+                <a href="/location">Location Predict</a>
+                <a href="/soil">Soil Predict</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" style="padding:36px 0;">
+            <div class="container">
+                <div class="card form-card section-card">
+                    <h2>Soil & Climate Predict</h2>
+                    <p class="muted">Enter soil nutrients and immediate climate to get quick crop suggestions.</p>
+                    <form id="soilForm" action="{{url_for('predict')}}" method="post">
+                        <div class="row">
+                            <input type="number" name="Nitrogen" placeholder="Nitrogen (N)" step="any" required />
+                            <input type="number" name="Phosphorus" placeholder="Phosphorus (P)" step="any" required />
+                        </div>
+                        <div class="row">
+                            <input type="number" name="Potassium" placeholder="Potassium (K)" step="any" required />
+                            <input type="number" name="temperature" placeholder="Temperature (°C)" step="any" required />
+                        </div>
+                        <div class="row">
+                            <input type="number" name="Humidity" placeholder="Humidity (%)" step="any" required />
+                            <input type="number" name="ph" placeholder="Soil pH" step="any" required />
+                        </div>
+                        <div class="row">
+                            <input type="number" name="Rainfall" placeholder="Rainfall (mm)" step="any" required />
+                        </div>
+                        <button type="submit" class="btn primary">Predict</button>
+                    </form>
+                    <div id="soilResults" class="result-area" style="margin-top:14px;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div>© {{ current_year if current_year else '2025' }} CropSense</div>
+            <div>Built with care for farmers</div>
+        </div>
+    </footer>
+</body>
+</html>

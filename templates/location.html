@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Location Predict — CropSense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="theme-dark">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">CropSense</a>
+            <nav class="nav center-nav">
+                <a href="/#features">Features</a>
+                <a href="/#crops">Crops</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+            <nav class="nav right-nav">
+                <a href="/location">Location Predict</a>
+                <a href="/soil">Soil Predict</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" style="padding:36px 0;">
+            <div class="container">
+                <div class="card form-card section-card">
+                    <h2>Date & Location Prediction</h2>
+                    <p class="muted">Select a date and location to get season-aware crop recommendations.</p>
+                    <form id="dateLocationForm" onsubmit="return false;">
+                        <div class="row">
+                            <input type="date" id="obsDate" name="date" required />
+                        </div>
+                        <div class="row">
+                            <input type="text" id="address" name="address" placeholder="Enter location/address (optional)" />
+                        </div>
+                        <div class="row">
+                            <input type="hidden" id="latitude" name="latitude" />
+                            <input type="hidden" id="longitude" name="longitude" />
+                            <div class="muted" style="font-size:12px">Latitude & longitude will be obtained from map, geolocation, or address.</div>
+                        </div>
+                        <div class="row" style="margin-top:8px">
+                            <button id="useLocation" class="btn small">Use My Location</button>
+                            <button id="openMap" class="btn small">Pick On Map</button>
+                            <button id="predictByDateLocation" class="btn primary">Predict Crops</button>
+                        </div>
+                        <div id="mapContainer" style="display:none;margin-top:12px;">
+                            <div id="map" style="height:420px;border:1px solid rgba(255,255,255,0.06);border-radius:6px"></div>
+                            <div class="muted" style="font-size:12px;margin-top:6px">Click on the map to choose location.</div>
+                        </div>
+                    </form>
+                    <div id="locationResults" class="result-area" style="margin-top:14px;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div>© {{ current_year if current_year else '2025' }} CropSense</div>
+            <div>Built with care for farmers</div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crop Prediction — Premium</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="theme-dark">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#">CropSense</a>
+            <nav class="nav center-nav">
+                <a href="#features">Features</a>
+                <a href="#crops">Crops</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <nav class="nav right-nav">
+                <a href="/location">Location Predict</a>
+                <a href="/soil">Soil Predict</a>
+            </nav>
+        </div>
+    </header>
+
+    <div id="navPanel" class="nav-panel" aria-hidden="true">
+        <div class="nav-panel-inner container">
+            <button id="navPanelClose" class="nav-panel-close">✕</button>
+            <div id="navPanelContent" class="nav-panel-content"></div>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero netflix-hero" id="hero">
+            <div class="hero-bg"></div>
+            <div class="container hero-inner">
+                <div class="hero-copy hero-center">
+                    <h1>CropSense</h1>
+                    <p class="lead">Smart crop recommendations driven by soil data and local conditions.</p>
+                    <p class="muted">Pick a tool below — we'll open it in the top panel for fast interaction.</p>
+                    <div class="hero-ctas">
+                        <a href="/location" class="btn-netflix secondary"style="margin-left:0;">Location Based Predict</a>
+                        <a href="/soil" class="btn-netflix primary">Soil Based Predict</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="date-predict-section" class="section reveal panel-only" style="padding-top:40px;display:none;">
+            <div class="container">
+                <div class="card form-card section-card" id="date-card">
+                    <h2>Date & Location Prediction</h2>
+                    <p class="muted">Select a date and location to get season-aware crop recommendations.</p>
+                    <form id="dateLocationForm2" onsubmit="return false;">
+                        <div class="row">
+                            <input type="date" id="obsDate" name="date" required />
+                        </div>
+                        <div class="row">
+                            <input type="text" id="address" name="address" placeholder="Enter location/address (optional)" />
+                        </div>
+                        <div class="row">
+                            <input type="hidden" id="latitude" name="latitude" />
+                            <input type="hidden" id="longitude" name="longitude" />
+                            <div class="muted" style="font-size:12px">Latitude & longitude will be obtained from map, geolocation, or address.</div>
+                        </div>
+                        <div class="row" style="margin-top:8px">
+                            <button id="useLocation" class="btn small">Use My Location</button>
+                            <button id="openMap" class="btn small">Pick On Map</button>
+                            <button id="predictByDateLocation" class="btn primary">Predict Crops</button>
+                        </div>
+                        <div id="mapContainer" style="display:none;margin-top:12px;">
+                            <div id="map" style="height:320px;border:1px solid rgba(255,255,255,0.06);border-radius:6px"></div>
+                            <div class="muted" style="font-size:12px;margin-top:6px">Click on the map to choose location.</div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="soil-predict-section" class="section reveal panel-only" style="display:none;">
+            <div class="container">
+                <div class="card form-card section-card" id="soil-card-panel">
+                    <h2>Soil & Climate Predict</h2>
+                    <p class="muted">Enter soil nutrients and immediate climate to get quick crop suggestions.</p>
+                    <form action="{{url_for('predict')}}" method="post">
+                        <div class="row">
+                            <input type="number" name="Nitrogen" placeholder="Nitrogen (N)" step="any" required />
+                            <input type="number" name="Phosphorus" placeholder="Phosphorus (P)" step="any" required />
+                        </div>
+                        <div class="row">
+                            <input type="number" name="Potassium" placeholder="Potassium (K)" step="any" required />
+                            <input type="number" name="temperature" placeholder="Temperature (°C)" step="any" required />
+                        </div>
+                        <div class="row">
+                            <input type="number" name="Humidity" placeholder="Humidity (%)" step="any" required />
+                            <input type="number" name="ph" placeholder="Soil pH" step="any" required />
+                        </div>
+                        <div class="row">
+                            <input type="number" name="Rainfall" placeholder="Rainfall (mm)" step="any" required />
+                        </div>
+                        <button type="submit" class="btn primary">Predict</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section features reveal">
+            <div class="container">
+                <h2>Why CropSense?</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <div class="icon">🌾</div>
+                        <h4>Accurate Suggestions</h4>
+                        <p>Model trained on diverse datasets for practical recommendations.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">⚡</div>
+                        <h4>Quick Results</h4>
+                        <p>Fast predictions suited for farm-level decisions.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="icon">📊</div>
+                        <h4>Actionable Info</h4>
+                        <p>Quality, season and quick tips accompany each crop suggestion.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="crops" class="section crops reveal">
+            <div class="container">
+                <h2>Crop Guide</h2>
+                <p class="lead">Below are the crops our model predicts — quick facts to help you decide.</p>
+                <div class="crop-grid">
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/rice.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/rice.svg') }}'" alt="rice">
+                        <h4>Rice</h4>
+                        <p class="meta">Quality: High yield varieties • Season: Kharif (Monsoon)</p>
+                        <p>Rice thrives in warm, humid conditions with standing water. Ideal in flooded or well-irrigated fields.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/maize.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/maize.svg') }}'" alt="maize">
+                        <h4>Maize</h4>
+                        <p class="meta">Quality: Versatile (food/feed) • Season: Kharif/Rabi</p>
+                        <p>Maize prefers well-drained soils and moderate rainfall; widely used for food and animal feed.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/chickpea.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/chickpea.svg') }}'" alt="chickpea">
+                        <h4>Chickpea</h4>
+                        <p class="meta">Quality: Protein-rich • Season: Rabi</p>
+                        <p>Chickpea grows well in semi-arid climates; fixes nitrogen and improves soil health.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/kidneybeans.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/kidneybeans.svg') }}'" alt="kidneybeans">
+                        <h4>Kidney Beans</h4>
+                        <p class="meta">Quality: Nutrient-dense • Season: Kharif/Rabi</p>
+                        <p>Requires moderate rainfall and fertile, well-drained soils; harvest when pods mature.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/mungbean.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/mungbean.svg') }}'" alt="mungbean">
+                        <h4>Mungbean</h4>
+                        <p class="meta">Quality: Quick-growing • Season: Kharif</p>
+                        <p>Short-duration legume, good for crop rotation and improving soil nitrogen levels.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/mothbeans.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/mothbeans.svg') }}'" alt="mothbeans">
+                        <h4>Moth Beans</h4>
+                        <p class="meta">Quality: Drought-tolerant • Season: Kharif</p>
+                        <p>Excellent for arid regions, requires minimal water and yields in poor soils.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/lentil.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/lentil.svg') }}'" alt="lentil">
+                        <h4>Lentil</h4>
+                        <p class="meta">Quality: High-protein • Season: Rabi</p>
+                        <p>Lentils prefer cool weather and well-drained soils; good in rotations with cereals.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/blackgram.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/blackgram.svg') }}'" alt="blackgram">
+                        <h4>Blackgram</h4>
+                        <p class="meta">Quality: Legume • Season: Kharif</p>
+                        <p>Also known as urad, grows well in warm climates and adds nitrogen to soil.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/cotton.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/cotton.svg') }}'" alt="cotton">
+                        <h4>Cotton</h4>
+                        <p class="meta">Quality: Fiber crop • Season: Kharif</p>
+                        <p>Cotton prefers warm temperatures and long frost-free periods with moderate rainfall.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/grapes.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/grapes.svg') }}'" alt="grapes">
+                        <h4>Grapes</h4>
+                        <p class="meta">Quality: Fruit crop • Season: Varies</p>
+                        <p>Grapes need well-drained soils, warm days and cool nights for quality fruit production.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/watermelon.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/watermelon.svg') }}'" alt="watermelon">
+                        <h4>Watermelon</h4>
+                        <p class="meta">Quality: Summer fruit • Season: Kharif</p>
+                        <p>Prefers warm temperatures and sandy loam soils; needs consistent watering during fruiting.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/mango.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/mango.svg') }}'" alt="mango">
+                        <h4>Mango</h4>
+                        <p class="meta">Quality: Tropical fruit • Season: Summer</p>
+                        <p>Mango trees thrive in tropical and subtropical climates; require well-drained soil.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/banana.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/banana.svg') }}'" alt="banana">
+                        <h4>Banana</h4>
+                        <p class="meta">Quality: High-yield fruit • Season: Year-round</p>
+                        <p>Banana plants prefer rich, moist soils and warm, humid conditions.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/orange.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/orange.svg') }}'" alt="orange">
+                        <h4>Orange</h4>
+                        <p class="meta">Quality: Citrus • Season: Winter</p>
+                        <p>Requires slightly acidic, well-drained soils and ample sunshine for sweet fruit.</p>
+                    </div>
+
+                    <div class="crop-card reveal">
+                        <img src="{{ url_for('static', filename='images/coffee.jpg') }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/coffee.svg') }}'" alt="coffee">
+                        <h4>Coffee</h4>
+                        <p class="meta">Quality: Beverage crop • Season: Varies</p>
+                        <p>Grows under shade in tropical climates with rich, well-drained soils and regular rainfall.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <div class="container">
+                <h2>Contact</h2>
+                <p>Questions or enterprise integration? Email us at <a href="mailto:hello@cropsense.example">hello@cropsense.example</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div>© {{ current_year if current_year else '2025' }} CropSense</div>
+            <div>Built with care for farmers</div>
+        </div>
+    </footer>
+</body>
+</html>
+
